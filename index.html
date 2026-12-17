@@ -1,265 +1,124 @@
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>საგანგებო ნიუსი — Frontend Mentor Update</title>
-  <meta
-    name="description"
-    content="საგანგებო ჩართვა! Frontend Mentor-ის პროექტში ახალი განახლება გამოვიდა — მედია ფაილებზე დაემატა ინტერაქციული ბლოკები და ანიმაციები. 100% HTML & CSS."
-  />
-  <meta name="theme-color" content="#d91424" />
-
-  <!-- Open Graph / Discord Embed Meta Tags -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="DEVNEWS // საგანგებო გამოშვება" />
-  <meta property="og:title" content="🔴 საგანგებო ნიუსი — Frontend Mentor-ის ახალი განახლება" />
-  <meta
-    property="og:description"
-    content="მედია ფაილებზე დაემატა ინტერაქციული ბლოკები და დინამიკური ანიმაციები. ნახეთ 100% HTML & CSS ნიუსების რუბრიკა სუბტიტრებით."
-  />
-  <meta property="og:url" content="https://gkhundadze.github.io/css-news-anchor/" />
-  <meta property="og:image" content="https://gkhundadze.github.io/css-news-anchor/cover.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="675" />
-
-  <!-- Twitter Card (Discord Large Image Preview) -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="🔴 საგანგებო ნიუსი — Frontend Mentor-ის ახალი განახლება" />
-  <meta
-    name="twitter:description"
-    content="მედია ფაილებზე დაემატა ინტერაქციული ბლოკები და დინამიკური ანიმაციები. 100% HTML & CSS."
-  />
-  <meta name="twitter:image" content="https://gkhundadze.github.io/css-news-anchor/cover.jpg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;900&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FA News · ახალი ამბები</title>
+  <meta name="description" content="Frontend-ის ახალი ამბები: წამყვანი და ანიმაცია, აწყობილი მხოლოდ HTML-ით, CSS-ით და JavaScript-ით.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="viewport">
-    <!-- Pure CSS Play/Pause Control -->
-    <input type="checkbox" id="pause-broadcast" class="pause-toggle" aria-label="ეთერის დაპაუზება" />
+  <main class="player" id="player">
+    <div class="viewport" id="viewport">
+      <div class="stage" id="stage" aria-label="ახალი ამბების ეთერი">
 
-    <section class="tv-frame" aria-label="საგანგებო ნიუსების ეთერი">
-      <!-- Studio Background & Dramatic Lighting -->
-      <div class="studio-bg">
-        <div class="studio-grid"></div>
-        <div class="studio-light light-red"></div>
-        <div class="studio-light light-blue"></div>
-        <div class="studio-light light-spot"></div>
-
-        <!-- Over-the-shoulder News Graphic Screen -->
-        <aside class="ots-screen">
-          <div class="ots-header">
-            <span class="ots-dot"></span>
-            <span>ALERT // UPDATE</span>
-          </div>
-          <div class="ots-title">FRONTEND<br />MENTOR</div>
-          <div class="ots-bars">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="ots-tag">MEDIA + ANIMATIONS</div>
-          <a
-            class="ots-ref"
-            href="https://gkhundadze.github.io/frontend-academy/docs/html-links-media.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>რეფერენსი:</span>
-            <strong>html-links-media.html ↗</strong>
-          </a>
-        </aside>
-      </div>
-
-      <!-- Broadcast Top HUD -->
-      <header class="hud-top">
-        <div class="live-badge">
-          <span class="live-dot"></span>
-          <span>პირდაპირი ეთერი</span>
-        </div>
-
-        <div class="channel-bug">
-          <span class="channel-name">DEV<strong>NEWS</strong></span>
-          <span class="channel-sub">საგანგებო გამოშვება</span>
-        </div>
-
-        <label for="pause-broadcast" class="pause-btn" title="პაუზა / გაგრძელება">
-          <span class="icon-pause">❚❚</span>
-          <span class="icon-play">▶</span>
-        </label>
-      </header>
-
-      <!-- News Anchor Character (100% HTML + CSS) -->
-      <div class="camera-rig">
-        <div class="anchor">
-          <!-- Hair Back -->
-          <div class="hair-back"></div>
-
-          <!-- Torso & Suit -->
-          <div class="torso">
-            <div class="suit-shoulders"></div>
-            <div class="shirt-collar-left"></div>
-            <div class="shirt-collar-right"></div>
-            <div class="shirt-v"></div>
-            <div class="tie-knot"></div>
-            <div class="tie-blade"></div>
-            <div class="lapel lapel-left"></div>
-            <div class="lapel lapel-right"></div>
-            <div class="lapel-mic"></div>
+        <!-- Everything inside .cam moves together when the "camera" zooms -->
+        <div class="cam" id="cam">
+          <div class="wall" aria-hidden="true">
+            <div class="led"></div>
+            <div class="sweep"></div>
+            <div class="skyline"></div>
+            <div class="wall-glow"></div>
           </div>
 
-          <!-- Neck -->
-          <div class="neck">
-            <div class="neck-shadow"></div>
+          <div class="monitor" aria-hidden="true">
+            <div class="monitor-screen" id="screen"></div>
+            <div class="monitor-tag">ექსკლუზივი</div>
           </div>
 
-          <!-- Head & Human Facial Mimicry -->
-          <div class="head-rig">
-            <div class="ear ear-left"></div>
-            <div class="ear ear-right"></div>
-
-            <div class="face">
-              <!-- Forehead tension lines -->
-              <div class="forehead-lines">
-                <span></span>
-                <span></span>
-              </div>
-
-              <!-- Eyebrows (Independent mimicry) -->
-              <div class="brow brow-left"></div>
-              <div class="brow brow-right"></div>
-
-              <!-- Eyes -->
-              <div class="eyes-row">
-                <div class="eye eye-left">
-                  <div class="sclera">
-                    <div class="iris">
-                      <div class="pupil"></div>
-                      <div class="catchlight"></div>
-                    </div>
-                  </div>
-                  <div class="eyelid-top"></div>
-                  <div class="eyelid-bottom"></div>
-                </div>
-
-                <div class="eye eye-right">
-                  <div class="sclera">
-                    <div class="iris">
-                      <div class="pupil"></div>
-                      <div class="catchlight"></div>
-                    </div>
-                  </div>
-                  <div class="eyelid-top"></div>
-                  <div class="eyelid-bottom"></div>
-                </div>
-              </div>
-
-              <!-- Nose -->
-              <div class="nose">
-                <div class="nose-bridge"></div>
-                <div class="nose-tip"></div>
-              </div>
-
-              <!-- Cheekbones / Expression Shading -->
-              <div class="cheek cheek-left"></div>
-              <div class="cheek cheek-right"></div>
-
-              <!-- Mouth & Jaw Mimicry -->
-              <div class="mouth-rig">
-                <div class="nasolabial left"></div>
-                <div class="nasolabial right"></div>
-                <div class="mouth">
-                  <div class="teeth-top"></div>
-                  <div class="tongue"></div>
-                  <div class="lip-top"></div>
-                  <div class="lip-bottom"></div>
-                </div>
-                <div class="chin-shadow"></div>
-              </div>
+          <!-- The anchor: only the face moves -->
+          <div class="anchor ex-neutral" id="anchor" aria-hidden="true">
+            <div class="hair-back"></div>
+            <div class="torso">
+              <div class="shirt"></div>
+              <div class="lapel l"></div>
+              <div class="lapel r"></div>
+              <div class="tie"></div>
+              <div class="mic"></div>
             </div>
-
-            <!-- Hair Front / Top -->
-            <div class="hair-top">
-              <div class="hair-wave"></div>
-              <div class="hair-side-left"></div>
-              <div class="hair-side-right"></div>
+            <div class="neck"></div>
+            <div class="head">
+              <div class="ear l"></div>
+              <div class="ear r"><i class="earpiece"></i></div>
+              <div class="wrinkles"><i></i><i></i></div>
+              <div class="brow l"></div>
+              <div class="brow r"></div>
+              <div class="eye l"><div class="ball"><div class="iris"><i class="pupil"></i><i class="glint"></i></div></div><div class="lid"></div><div class="lidb"></div></div>
+              <div class="eye r"><div class="ball"><div class="iris"><i class="pupil"></i><i class="glint"></i></div></div><div class="lid"></div><div class="lidb"></div></div>
+              <div class="nose"></div>
+              <div class="cheek l"></div>
+              <div class="cheek r"></div>
+              <div class="mouth v-rest" id="mouth"><i class="teeth"></i><i class="tongue"></i></div>
+              <div class="sweat"></div>
+              <div class="hair-top"></div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <!-- Studio Desk -->
-      <div class="desk">
-        <div class="desk-top-glow"></div>
-        <div class="desk-front">
-          <div class="desk-emblem">BREAKING // FRONTEND</div>
-        </div>
-        <div class="desk-mic">
-          <div class="mic-head"></div>
-          <div class="mic-stem"></div>
-        </div>
-      </div>
-
-      <!-- Subtitles (Timed Pure CSS Sequence) -->
-      <div class="subtitles-stage" aria-live="polite">
-        <p class="sub-line sub-1">
-          <span class="sub-tag">საგანგებო:</span>
-          საგანგებო ჩართვა! ამ წუთებში დეველოპერულ სამყაროში სიტუაცია იძაბება...
-        </p>
-        <p class="sub-line sub-2">
-          <strong>Frontend Mentor</strong>-ის პროექტში მოულოდნელი და მასშტაბური განახლება გამოვიდა!
-        </p>
-        <p class="sub-line sub-3">
-          თუ აქამდე მედია ფაილები მხოლოდ სტატიკურად იდგა — <em>ეს ეპოქა დასრულდა.</em>
-        </p>
-        <p class="sub-line sub-4">
-          მედია ფაილებზე უკვე დაემატა <strong>ინტერაქციული ბლოკები</strong> და დინამიკური ანიმაციები!
-        </p>
-        <p class="sub-line sub-5">
-          წესები იცვლება. მზად ხართ ახალი გამოწვევისთვის? დარჩით ჩვენთან!
-        </p>
-      </div>
-
-      <!-- Lower Third & Breaking Ticker -->
-      <footer class="lower-third">
-        <div class="headline-bar">
-          <div class="breaking-label">საგანგებო ნიუსი</div>
-          <div class="headline-text">
-            FRONTEND MENTOR-ის ახალი განახლება: ინტერაქციული ბლოკები და ანიმაციები მედია ფაილებზე
-          </div>
-          <a
-            class="ref-link"
-            href="https://gkhundadze.github.io/frontend-academy/docs/html-links-media.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            რეფერენსი: HTML Links &amp; Media ↗
-          </a>
-          <div class="timeline-progress"></div>
-        </div>
-
-        <div class="ticker-bar">
-          <div class="ticker-track">
-            <span>🔴 BREAKING: FRONTEND MENTOR-ის პროექტში ახალი განახლება გამოვიდა</span>
-            <span>⚡ მედია ფაილებზე დაემატა ინტერაქციული ბლოკები</span>
-            <span>🎬 ჩაშენდა ახალი დინამიკური ანიმაციები</span>
-            <span>💻 დეველოპერებისთვის ახალი ეტაპი იწყება</span>
-            <span>🔴 BREAKING: FRONTEND MENTOR-ის პროექტში ახალი განახლება გამოვიდა</span>
-            <span>⚡ მედია ფაილებზე დაემატა ინტერაქციული ბლოკები</span>
-            <span>🎬 ჩაშენდა ახალი დინამიკური ანიმაციები</span>
-            <span>💻 დეველოპერებისთვის ახალი ეტაპი იწყება</span>
+          <div class="desk" aria-hidden="true">
+            <div class="desk-top"></div>
+            <div class="desk-logo">FA <b>NEWS</b></div>
           </div>
         </div>
-      </footer>
 
-      <!-- Broadcast Vignette & Subtle Scanlines -->
-      <div class="broadcast-overlay" aria-hidden="true"></div>
-    </section>
+        <div class="bug" aria-hidden="true">
+          <span class="bug-logo">FA <b>NEWS</b></span>
+          <span class="live"><i></i>LIVE</span>
+        </div>
+        <div class="clock" id="clock" aria-hidden="true"></div>
+
+        <p class="subs" id="subs" aria-live="polite"></p>
+
+        <div class="lower" id="lower">
+          <div class="lower-row">
+            <div class="lower-tag">სასწრაფო</div>
+            <div class="lower-head" id="headline"></div>
+          </div>
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker-label"><span id="date"></span></div>
+            <div class="ticker-window"><div class="ticker-track" id="ticker"></div></div>
+          </div>
+        </div>
+
+        <div class="intro" id="intro" aria-hidden="true">
+          <div class="intro-flash"></div>
+          <div class="intro-lines"><i></i><i></i><i></i><i></i></div>
+          <div class="intro-title"><span class="w1">BREAKING</span><span class="w2">NEWS</span></div>
+          <div class="intro-ka">სასწრაფო ცნობა</div>
+          <div class="intro-wipe"></div>
+        </div>
+
+        <div class="endcard" id="endcard" aria-hidden="true">
+          <div class="end-logo">FA <b>NEWS</b></div>
+          <div class="end-text">დარჩით ჩვენთან</div>
+          <div class="end-sub">frontend-ის ახალი ამბები · ყოველ კვირას</div>
+        </div>
+
+        <button type="button" class="bigplay" id="bigplay" aria-label="ჩართვა">▶</button>
+      </div>
+    </div>
+
+    <div class="controls" id="controls">
+      <button type="button" class="ctl" id="btnPlay" aria-label="ჩართვა / პაუზა (Space)">▶</button>
+      <button type="button" class="ctl" id="btnRestart" aria-label="თავიდან (R)">↺</button>
+      <input type="range" id="seek" min="0" max="60" step="0.01" value="0" aria-label="დრო">
+      <span class="time" id="time">0:00 / 0:00</span>
+      <label class="speed" title="სიჩქარე">
+        <span aria-hidden="true">🐢</span>
+        <input type="range" id="speed" min="0" max="5" step="1" value="2" aria-label="სიჩქარე">
+        <span aria-hidden="true">🐇</span>
+        <output id="speedOut">1×</output>
+      </label>
+      <button type="button" class="ctl" id="btnCc" aria-pressed="true" aria-label="სუბტიტრები (C)">CC</button>
+      <button type="button" class="ctl" id="btnSound" aria-pressed="true" aria-label="ხმოვანი ეფექტები (M)">🔊</button>
+      <button type="button" class="ctl" id="btnFull" aria-label="მთელ ეკრანზე (F)">⛶</button>
+    </div>
+    <p class="hint">Space: ჩართვა/პაუზა · ← →: 5 წამით · C: სუბტიტრები · M: ხმა · F: მთელ ეკრანზე · H: მართვის დამალვა (ჩაწერისთვის)</p>
   </main>
+
+  <script src="episodes/ep01-media-update.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
