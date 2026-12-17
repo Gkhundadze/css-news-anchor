@@ -48,9 +48,23 @@
     return 'rest';
   }
 
+  // The voice, if tools/voice.mjs generated one: per cue an MP3 and the time of every spoken
+  // character. Audio whose text no longer matches the cue is ignored (it is out of date).
+  const VOICE = window.EPISODE_VOICE?.episode === E.id ? window.EPISODE_VOICE.cues : [];
+  const spokenText = (c) => fill([].concat(c.tag ?? []).map((x) => `[${x}] `).join('') + (c.say ?? c.text));
+
   let at = E.intro;
-  const cues = E.cues.map((c) => {
+  const cues = E.cues.map((c, i) => {
     const text = fill(c.text);
+    const v = VOICE[i]?.text === spokenText(c) ? VOICE[i] : null;
+    if (VOICE[i] && !v) console.warn(`Cue ${i + 1}: the voice is out of date, run tools/voice.mjs again.`);
+    if (v) {
+      // Voiced: the length comes from the audio, the mouth from the character times
+      const shapes = [...v.chars].map((ch) => (PAUSE.test(ch) || ch === ' ' ? 'rest' : viseme(ch)));
+      const cue = { ...c, text, start: at, dur: v.duration + 0.1, talk: v.duration, voice: v, shapes, times: v.times };
+      at += cue.dur + (c.gap ?? 0.45);
+      return cue;
+    }
     const chars = [...text];
     const dur = c.dur ?? Math.min(7.5, Math.max(2.4, 1.2 + chars.length * 0.066));
     const shapes = [];
@@ -70,6 +84,10 @@
 
   function shapeAt(cue, local) {
     if (local >= cue.talk) return 'rest';
+    if (cue.times) {
+      const i = cue.times.findIndex(([s, e]) => local >= s && local < e);
+      return i < 0 ? 'rest' : cue.shapes[i];
+    }
     const pos = (local / cue.talk) * cue.total;
     const i = cue.ends.findIndex((e) => e > pos);
     return i < 0 ? 'rest' : cue.shapes[i];
@@ -147,6 +165,39 @@
   function fireEvents(from, to) {
     if (!soundOn) return;
     for (const e of EVENTS) if (e.t > from && e.t <= to) SFX[e.fx]();
+  }
+
+  /* ---------------- The voice (one <audio> per voiced cue) ---------------- */
+
+  // While a cue's audio plays, the audio leads the clock (see frame()), so the mouth and
+  // the voice do not drift apart. Otherwise the audio follows t: it starts, seeks and
+  // stops when render() says so.
+  const voices = cues.map((c) => {
+    if (!c.voice) return null;
+    const a = new Audio(c.voice.file);
+    a.preload = 'auto';
+    a.preservesPitch = true;
+    return a;
+  });
+  let voiceIdx = -1; // the cue whose audio should be playing now
+  let lastHeard = null;
+
+  function syncVoice(idx, local) {
+    const cue = cues[idx];
+    const want = playing && soundOn && cue?.voice && local >= 0 && local < cue.voice.duration ? idx : -1;
+    if (voiceIdx >= 0 && voiceIdx !== want) voices[voiceIdx].pause();
+    if (want >= 0) {
+      const a = voices[want];
+      if (a.playbackRate !== speed) a.playbackRate = speed;
+      if (voiceIdx !== want || (!a.seeking && Math.abs(a.currentTime - local) > 0.3)) a.currentTime = local;
+      if (a.paused) a.play().catch(() => {});
+    }
+    voiceIdx = want;
+  }
+
+  function voiceClock() {
+    const a = voiceIdx >= 0 ? voices[voiceIdx] : null;
+    return a && !a.paused && !a.seeking && a.readyState >= 3 ? cues[voiceIdx].start + a.currentTime : null;
   }
 
   /* ---------------- Studio monitor panels ---------------- */
@@ -339,6 +390,8 @@
     lower.classList.toggle('on', t >= E.intro - 0.2 && t < OUTRO_AT);
     endcard.classList.toggle('on', t >= OUTRO_AT);
 
+    syncVoice(idx, local);
+
     seek.value = String(t);
     timeEl.textContent = `${clock(t)} / ${clock(TOTAL)}`;
   }
@@ -350,7 +403,13 @@
     const dt = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
     last = now;
     const prev = t;
-    t = Math.min(TOTAL, t + dt * speed);
+    let next = t + dt * speed;
+    // Follow the audio only while it really moves; if it stalls, the clock goes on and
+    // syncVoice() puts the audio back in place.
+    const heard = voiceClock();
+    if (heard !== null && heard !== lastHeard && Math.abs(heard - next) < 0.5) next = Math.max(t, heard);
+    lastHeard = heard;
+    t = Math.min(TOTAL, next);
     fireEvents(prev, t);
     render();
     if (t >= TOTAL) pause();
@@ -370,6 +429,7 @@
   }
   function pause() {
     playing = false;
+    syncVoice(-1, 0);
     updateButtons();
   }
   const toggle = () => (playing ? pause() : play());
@@ -391,6 +451,7 @@
     speedIn.value = String(i);
     speedOut.textContent = `${speed}×`;
     syncRates();
+    for (const a of voices) if (a) a.playbackRate = speed;
   }
 
   /* ---------------- Controls ---------------- */
@@ -413,6 +474,7 @@
     soundOn = !soundOn;
     btnSound.setAttribute('aria-pressed', String(soundOn));
     btnSound.textContent = soundOn ? '🔊' : '🔇';
+    render();
   });
   const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : player.requestFullscreen());
   $('btnFull').addEventListener('click', fullscreen);
