@@ -10,6 +10,9 @@ Hard rules for every episode:
 
 - **Everything is built with HTML, CSS and plain JavaScript.** No images, no video files, no canvas, no libraries,
   no build step. The anchor, the studio and every graphic are divs and CSS. (Emoji are allowed as icons.)
+- **The anchor is a woman** (long dark hair with a side part, red blazer, white blouse, gold earrings and
+  necklace), voiced by Laura. The cover image (`cover.jpg`) is a real frame of the scene: re-render it when the
+  anchor's look changes.
 - **The anchor only moves their face.** Body and head stay still, like a real anchor at a desk. All the life is in
   facial expressions: eyebrows, eyelids, blinking, eye movement, mouth shapes, blush, forehead wrinkles, sweat.
 - **Georgian subtitles carry the speech.** Subtitles are always on by default (CC button). A voice can be
