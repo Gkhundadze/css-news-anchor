@@ -17,7 +17,7 @@
 window.EPISODE = {
   id: 'ep01',
   title: 'ეპიზოდი 1: მედია ფაილების განახლება',
-  project: 'Frontend Mentor',
+  project: 'Frontend Academy',
   date: '18.12.2026',
   // The voice: node tools/voice.mjs episodes/ep01-media-update.js (see AGENTS.md, "Voice")
   voice: {
